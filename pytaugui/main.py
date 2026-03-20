@@ -4,16 +4,28 @@ import sys
 
 time.sleep(5)
 
-# Déplacer la souris à une position (x, y)
-# pyautogui.moveTo(1306, 179)
-# pyautogui.click()
-# pyautogui.hotkey('ctrl', 'num0')
+def wait_for_image(path, timeout=10, confidence=0.6):
+    start = time.time()
 
-for i in range(20):
+    while True:
+        try:
+            pos = pyautogui.locateCenterOnScreen(path, confidence=confidence)
+            if pos:
+                return pos
+        except:
+            pass
+
+        if time.time() - start > timeout:
+            return None
+
+        time.sleep(0.5)
+
+for i in range(2):
     position = pyautogui.locateOnScreen(
         r"F:\User\PROJET\INSTA_BOT\pytaugui\trois_petits_point.jpg",
         confidence=0.8
     )
+    
     if position:
         pyautogui.click(position)
     else:
@@ -37,7 +49,10 @@ for i in range(20):
     pyautogui.write("s")
     pyautogui.press("enter")
     
-    time.sleep(10)
+    pos = wait_for_image(r"F:\User\PROJET\INSTA_BOT\pytaugui\bouton.jpg")
+
+    time.sleep(1)
+        
     pyautogui.moveTo(1257, 397)
     pyautogui.click()
     time.sleep(1)

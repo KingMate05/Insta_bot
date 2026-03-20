@@ -13,7 +13,7 @@ import shutil
 DOSSIER_VIDEOS = r"F:\User\image\Insta_viral\vidéo"
 DOSSIER_POSTED = r"F:\User\image\Insta_viral\posted"
 COVER_PATH = r"F:\User\image\Insta_viral\miniature.jpg"
-MAX_VIDEOS = 3
+MAX_VIDEOS = 1
 
 CAPTION_TEXT = """📈🇯🇵この速度に達すると、もはや陸上を移動しているのではなく、音速で移動していることになります🚀🌍 このシミュレーションは、マッハ1、つまり時速約1,330kmで日本を超音速鉄道で旅するとどのような感じになるかを視覚化したものです。現在、日本の最速列車は約時速320kmで運行されており..."""
 
