@@ -4,6 +4,8 @@ import sys
 
 time.sleep(5)
 
+REP = 20
+
 def wait_for_image(path, timeout=10, confidence=0.6):
     start = time.time()
 
@@ -20,7 +22,7 @@ def wait_for_image(path, timeout=10, confidence=0.6):
 
         time.sleep(0.5)
 
-for i in range(2):
+for i in range(REP):
     position = pyautogui.locateOnScreen(
         r"F:\User\PROJET\INSTA_BOT\pytaugui\trois_petits_point.jpg",
         confidence=0.8
@@ -59,7 +61,7 @@ for i in range(2):
     pyautogui.moveTo(1363, 398)
     pyautogui.click()
     
-    time.sleep(5)
+    time.sleep(6)
     
     pyautogui.moveTo(948, 718)
     pyautogui.click()

@@ -37,6 +37,9 @@ def recuperer_liens():
                 liens.append(href)
 
 
+
+
+
 def charger_tous_les_posts(max_tours=30, max_sans_changement=3):
     hauteur_precedente = driver.execute_script("return document.body.scrollHeight")
     sans_changement = 0
@@ -125,39 +128,40 @@ def telecharger_video(url_video, url_post):
 
 driver.get(f"https://www.instagram.com/{username}/")
 
-try:
-    wait.until(
-        EC.presence_of_all_elements_located((By.XPATH, xpath_posts))
-    )
-    print("Posts trouvés")
-except:
-    print("Aucun post trouvé au chargement")
+# try:
+#     wait.until(
+#         EC.presence_of_all_elements_located((By.XPATH, xpath_posts))
+#     )
+#     print("Posts trouvés")
+# except:
+#     print("Aucun post trouvé au chargement")
 
-time.sleep(2)
+# time.sleep(2)
 
-charger_tous_les_posts()
+# charger_tous_les_posts()
 
-print("\n--- Tous les liens récupérés ---")
-for lien in liens:
-    print(lien)
+# print("\n--- Tous les liens récupérés ---")
+# for lien in liens:
+#     print(lien)
 
-print(f"\nNombre total de liens récupérés : {len(liens)}")
+# print(f"\nNombre total de liens récupérés : {len(liens)}")
 
-if liens:
-    lien_random = random.choice(liens)
-    print(f"\nPost choisi aléatoirement : {lien_random}")
+# if liens:
+#     lien_random = random.choice(liens)
+#     print(f"\nPost choisi aléatoirement : {lien_random}")
 
-    driver.get(lien_random)
+#     driver.get(lien_random)
 
-    src_video = recuperer_src_video()
+#     src_video = recuperer_src_video()
 
-    if src_video:
-        print("URL vidéo :", src_video)
-        telecharger_video(src_video, lien_random)
-    else:
-        print("Impossible de télécharger : aucun lien vidéo trouvé")
-else:
-    print("Aucun lien récupéré")
+#     if src_video:
+#         print("URL vidéo :", src_video)
+#         telecharger_video(src_video, lien_random)
+#     else:
+#         print("Impossible de télécharger : aucun lien vidéo trouvé")
+# else:
+#     print("Aucun lien récupéré")
+
 
 input("Appuie sur Entrée pour fermer...")
 driver.quit()
